@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICOP Briefings</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-family: Georgia, 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #icop-briefings-widget {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4px 0;
+  }
+
+  #icop-briefings-widget * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  #icop-loading {
+    text-align: center;
+    padding: 40px 0;
+    color: #666;
+    font-size: 0.95rem;
+  }
+
+  .icop-bw-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .icop-bw-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid #e8e6e3;
+    border-bottom: none;
+    text-decoration: none !important;
+    color: #1a1a2e !important;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: icopFadeIn 0.3s ease forwards;
+  }
+
+  .icop-bw-item:first-child { border-radius: 5px 5px 0 0; }
+  .icop-bw-item:last-child { border-bottom: 1px solid #e8e6e3; border-radius: 0 0 5px 5px; }
+  .icop-bw-item:first-child:last-child { border-radius: 5px; }
+
+  .icop-bw-item:nth-child(1) { animation-delay: 0s; }
+  .icop-bw-item:nth-child(2) { animation-delay: 0.04s; }
+  .icop-bw-item:nth-child(3) { animation-delay: 0.08s; }
+  .icop-bw-item:nth-child(4) { animation-delay: 0.12s; }
+  .icop-bw-item:nth-child(5) { animation-delay: 0.16s; }
+
+  @keyframes icopFadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .icop-bw-item:hover {
+    background: #fdfcfa;
+    box-shadow: 0 2px 8px rgba(26,26,46,0.06);
+    z-index: 1;
+  }
+
+  .icop-bw-item:hover .icop-bw-title { color: #8b1a1a; }
+  .icop-bw-item:hover .icop-bw-icon { background: #8b1a1a; color: #fff; }
+
+  .icop-bw-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 7px;
+    background: rgba(201,168,76,0.12);
+    color: #8b1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.2s ease, color 0.2s ease;
+    margin-top: 2px;
+    text-decoration: none !important;
+  }
+
+  .icop-bw-text { flex: 1; min-width: 0; }
+
+  .icop-bw-title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #1a1a2e;
+    transition: color 0.2s ease;
+    margin-bottom: 3px;
+    text-decoration: none !important;
+  }
+
+  .icop-bw-date {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.78rem;
+    color: #777;
+    font-weight: 500;
+  }
+
+  .icop-bw-arrow {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: #ccc;
+    transition: color 0.2s ease, transform 0.2s ease;
+    align-self: center;
+  }
+
+  .icop-bw-item:hover .icop-bw-arrow {
+    color: #8b1a1a;
+    transform: translateX(2px);
+  }
+
+  .icop-bw-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding-bottom: 8px;
+    user-select: none;
+  }
+
+  .icop-bw-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid #ddd;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0;
+    line-height: 1;
+  }
+
+  .icop-bw-btn svg { width: 16px; height: 16px; }
+
+  .icop-bw-btn:hover:not([disabled]) {
+    border-color: #8b1a1a;
+    background: #8b1a1a;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(139,26,26,0.2);
+  }
+
+  .icop-bw-btn[disabled] { opacity: 0.25; cursor: default; }
+
+  .icop-bw-info {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.82rem;
+    color: #888;
+    min-width: 120px;
+    text-align: center;
+  }
+
+  .icop-bw-info strong { color: #333; }
+
+  @media (max-width: 600px) {
+    .icop-bw-item { padding: 14px 12px; gap: 10px; }
+    .icop-bw-title { font-size: 0.92rem; }
+    .icop-bw-icon { width: 34px; height: 34px; }
+    .icop-bw-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="icop-briefings-widget">
+  <div id="icop-loading">Loading briefings…</div>
+</div>
+
+<script>
+(function() {
+  var FEED_URL = 'https://rosmanm.github.io/icop-rss-feed/feed.xml';
+  var PER_PAGE = 5;
+  var currentPage = 0;
+  var items = [];
+
+  function parseDate(pubDate) {
+    if (!pubDate) return '';
+    var d = new Date(pubDate);
+    if (isNaN(d.getTime())) return '';
+    var months = ['January','February','March','April','May','June',
+                  'July','August','September','October','November','December'];
+    return months[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function sendHeight() {
+    try {
+      var h = document.documentElement.scrollHeight;
+      window.parent.postMessage({ type: 'icop-resize', height: h }, '*');
+    } catch(e) {}
+  }
+
+  function render() {
+    var widget = document.getElementById('icop-briefings-widget');
+    var totalPages = Math.ceil(items.length / PER_PAGE);
+    var start = currentPage * PER_PAGE;
+    var slice = items.slice(start, start + PER_PAGE);
+
+    var html = '<div class="icop-bw-list">';
+    for (var i = 0; i < slice.length; i++) {
+      var b = slice[i];
+      html += '<a class="icop-bw-item" href="' + b.link + '" target="_blank" rel="noopener noreferrer">'
+        + '<div class="icop-bw-icon">PDF</div>'
+        + '<div class="icop-bw-text">'
+        + '<div class="icop-bw-title">' + b.title + '</div>'
+        + '<div class="icop-bw-date">' + b.date + '</div>'
+        + '</div>'
+        + '<svg class="icop-bw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>'
+        + '</a>';
+    }
+    html += '</div>';
+
+    html += '<div class="icop-bw-nav">'
+      + '<button class="icop-bw-btn" id="icop-prev" aria-label="Previous page"'
+      + (currentPage === 0 ? ' disabled' : '') + '>'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>'
+      + '</button>'
+      + '<div class="icop-bw-info"><strong>' + (start+1) + '\u2013' + Math.min(start+PER_PAGE, items.length) + '</strong> of ' + items.length + '</div>'
+      + '<button class="icop-bw-btn" id="icop-next" aria-label="Next page"'
+      + (currentPage >= totalPages - 1 ? ' disabled' : '') + '>'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>'
+      + '</button>'
+      + '</div>';
+
+    widget.innerHTML = html;
+
+    document.getElementById('icop-prev').addEventListener('click', function() {
+      if (currentPage > 0) { currentPage--; render(); }
+    });
+    document.getElementById('icop-next').addEventListener('click', function() {
+      if (currentPage < totalPages - 1) { currentPage++; render(); }
+    });
+
+    setTimeout(sendHeight, 100);
+  }
+
+  function loadFeed() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', FEED_URL, true);
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status !== 200) {
+        document.getElementById('icop-briefings-widget').innerHTML =
+          '<p style="color:#999;text-align:center;padding:30px 0;">'
+          + 'Unable to load briefings. <a href="https://blogs.soas.ac.uk/cop/icop-briefings/" target="_blank" style="color:#8b1a1a;">View them here</a>.</p>';
+        sendHeight();
+        return;
+      }
+      var xml = xhr.responseXML;
+      if (!xml) {
+        var parser = new DOMParser();
+        xml = parser.parseFromString(xhr.responseText, 'text/xml');
+      }
+      var entries = xml.querySelectorAll('item');
+      items = [];
+      for (var i = 0; i < entries.length; i++) {
+        var el = entries[i];
+        var title = el.querySelector('title');
+        var link = el.querySelector('link');
+        var pubDate = el.querySelector('pubDate');
+        if (title && link) {
+          items.push({
+            title: title.textContent,
+            link: link.textContent,
+            date: parseDate(pubDate ? pubDate.textContent : '')
+          });
+        }
+      }
+      if (items.length === 0) {
+        document.getElementById('icop-briefings-widget').innerHTML =
+          '<p style="color:#999;text-align:center;padding:30px 0;">'
+          + 'No briefings found. <a href="https://blogs.soas.ac.uk/cop/icop-briefings/" target="_blank" style="color:#8b1a1a;">View them here</a>.</p>';
+        sendHeight();
+        return;
+      }
+      render();
+    };
+    xhr.send();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadFeed);
+  } else {
+    loadFeed();
+  }
+})();
+</script>
+</body>
+</html>
