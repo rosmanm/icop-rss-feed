@@ -38,7 +38,7 @@ FEED_LANGUAGE = "en-gb"
 FEED_IMAGE = "https://blogs.soas.ac.uk/cop/wp-content/uploads/2021/03/cropped-ICOP-1.png"
 
 # ⬇️  CHANGE THIS to your actual GitHub Pages URL after setup
-FEED_SELF_URL = "https://YOUR-USERNAME.github.io/icop-rss-feed/feed.xml"
+FEED_SELF_URL = "https://rosmanm.github.io/icop-rss-feed/feed.xml"
 
 OUTPUT_DIR = "docs"
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "feed.xml")
